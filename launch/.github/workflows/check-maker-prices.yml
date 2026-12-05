@@ -1,0 +1,20 @@
+# Copy to .github/workflows/ at the repo root when the launch folder moves there.
+# Needs two repository secrets: SITE_URL (https://luxurymattressesforless.com) and STOCK_PIN.
+name: Check maker prices
+on:
+  schedule:
+    - cron: "17 11 * * *" # every day at 11:17 UTC (6:17 AM Eastern in winter, 7:17 in summer)
+  workflow_dispatch: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-maker-prices.mjs
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          STOCK_PIN: ${{ secrets.STOCK_PIN }}

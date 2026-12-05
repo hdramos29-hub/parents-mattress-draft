@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Our stock">
+<title>Our stock | Luxury Mattresses for Less</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stock.css">
+</head>
+<body>
+<noscript><p class="noscript">This page needs JavaScript turned on in Safari to work.</p></noscript>
+
+<div class="practice" id="practice" hidden>Practice mode: changes stay on this phone and are not on the website.</div>
+
+<main class="app" id="app">
+
+  <!-- PIN -->
+  <section class="screen" id="s-pin" hidden>
+    <h1>Our stock</h1>
+    <p class="say">Type the family PIN. This phone will remember it.</p>
+    <form id="pin-form" autocomplete="off">
+      <label class="lbl" for="pin">Family PIN</label>
+      <input class="big-input pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" required>
+      <p class="err" id="pin-err" role="alert"></p>
+      <button class="btn" type="submit">Open</button>
+    </form>
+  </section>
+
+  <!-- HOME -->
+  <section class="screen" id="s-home" hidden>
+    <header class="bar"><h1>On the website</h1><span class="count" id="count"></span></header>
+    <button class="btn btn-add" type="button" id="go-add"><span aria-hidden="true">+</span> Add a bed</button>
+    <p class="say empty" id="empty">Nothing is on the website yet. Tap <b>Add a bed</b> when one comes in.</p>
+    <ul class="beds" id="beds"></ul>
+    <div id="sold-wrap" hidden>
+      <h2>Sold in the last 30 days</h2>
+      <ul class="beds sold" id="sold"></ul>
+    </div>
+    <p class="foot"><button class="link" type="button" id="go-settings">Settings</button></p>
+  </section>
+
+  <!-- STEP 1: BRAND -->
+  <section class="screen" id="s-brand" hidden>
+    <button class="back" type="button" data-go="home">&larr; Back</button>
+    <p class="step">Step 1 of 3</p>
+    <h1>Which brand?</h1>
+    <div class="grid2" id="brands"></div>
+  </section>
+
+  <!-- STEP 2: MODEL AND SIZE -->
+  <section class="screen" id="s-model" hidden>
+    <button class="back" type="button" data-go="brand">&larr; Back</button>
+    <p class="step">Step 2 of 3</p>
+    <h1 id="model-h">Which model?</h1>
+    <div class="list" id="models"></div>
+    <div class="other-model" id="other-model" hidden>
+      <label class="lbl" for="other-name">Brand and model</label>
+      <input class="big-input" id="other-name" type="text" autocomplete="off" autocapitalize="words" placeholder="For example: Tempur-Pedic ProAdapt">
+      <label class="lbl" for="other-url">Maker's web page (optional)</label>
+      <input class="big-input" id="other-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://">
+    </div>
+    <h2 id="size-h">What size?</h2>
+    <div class="grid3" id="sizes"></div>
+    <p class="err" id="model-err" role="alert"></p>
+  </section>
+
+  <!-- STEP 3: PRICE, NOTE, PHOTO -->
+  <section class="screen" id="s-details" hidden>
+    <button class="back" type="button" data-go="model">&larr; Back</button>
+    <p class="step">Step 3 of 3</p>
+    <h1 id="details-h">Queen Saatva Classic</h1>
+    <form id="details-form" novalidate>
+      <label class="lbl" for="our">Our price</label>
+      <div class="money"><span aria-hidden="true">$</span><input class="big-input" id="our" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" required></div>
+
+      <label class="lbl" for="maker">Maker's price for this size</label>
+      <div class="money"><span aria-hidden="true">$</span><input class="big-input" id="maker" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
+      <p class="hint" id="maker-hint"></p>
+
+      <label class="lbl" for="note">Note for buyers (optional)</label>
+      <input class="big-input" id="note" type="text" maxlength="140" autocomplete="off" placeholder="For example: Like new, still in the plastic">
+
+      <span class="lbl">Photo (optional)</span>
+      <div class="photo-box">
+        <img id="photo-preview" alt="" hidden>
+        <label class="btn btn-quiet file-btn" for="photo"><span id="photo-label">Take a photo</span></label>
+        <input id="photo" type="file" accept="image/*" capture="environment" class="visually-hidden">
+        <button class="link" type="button" id="photo-remove" hidden>Remove photo</button>
+        <p class="hint" id="photo-hint" role="status"></p>
+      </div>
+
+      <p class="err" id="details-err" role="alert"></p>
+      <button class="btn btn-go" type="submit" id="save">Put on website</button>
+    </form>
+  </section>
+
+  <!-- DONE -->
+  <section class="screen" id="s-done" hidden>
+    <p class="tick" aria-hidden="true">&#10003;</p>
+    <h1>It's on the website.</h1>
+    <p class="say" id="done-say"></p>
+    <button class="btn" type="button" id="add-another">Add another bed</button>
+    <button class="btn btn-quiet" type="button" data-go="home">Back to the list</button>
+  </section>
+
+  <!-- EDIT PRICE -->
+  <section class="screen" id="s-edit" hidden>
+    <button class="back" type="button" data-go="home">&larr; Back</button>
+    <h1 id="edit-h">Change price</h1>
+    <form id="edit-form" novalidate>
+      <label class="lbl" for="edit-our">Our price</label>
+      <div class="money"><span aria-hidden="true">$</span><input class="big-input" id="edit-our" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
+      <label class="lbl" for="edit-maker">Maker's price for this size</label>
+      <div class="money"><span aria-hidden="true">$</span><input class="big-input" id="edit-maker" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
+      <p class="hint" id="edit-hint"></p>
+      <label class="lbl" for="edit-note">Note for buyers (optional)</label>
+      <input class="big-input" id="edit-note" type="text" maxlength="140" autocomplete="off">
+      <p class="err" id="edit-err" role="alert"></p>
+      <button class="btn btn-go" type="submit">Save</button>
+    </form>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="s-settings" hidden>
+    <button class="back" type="button" data-go="home">&larr; Back</button>
+    <h1>Settings</h1>
+    <div class="setting">
+      <div>
+        <p class="set-k" id="clean-k">Say we sanitize with Sterifab</p>
+        <p class="hint" id="clean-hint">When on, the website says every mattress is inspected and sanitized with Sterifab.</p>
+      </div>
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="clean-k" id="clean"><span></span></button>
+    </div>
+    <p class="err" id="settings-err" role="alert"></p>
+    <button class="btn btn-quiet" type="button" id="forget">Forget the PIN on this phone</button>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-text"></span>
+  <button type="button" id="toast-undo">Undo</button>
+</div>
+
+<script src="catalog.js"></script>
+<script src="stock.js"></script>
+</body>
+</html>
